@@ -33,6 +33,7 @@ class Location:
         self.y = y
 
     def distance_to(self, other: 'Location') -> float:
+        """Returns the straight-line (Euclidean) distance to another location."""
         return math.hypot(self.x - other.x, self.y - other.y)
 
 
