@@ -78,6 +78,23 @@ python "delivery route optimizer /delivery route optimizer.py"
 
 Distances are straight-line (Euclidean) and reported in kilometres. The depot sits at the origin `(0, 0)`; customers are placed at random integer coordinates between 10 and 50 on both axes.
 
+## Running the tests
+
+The engine is decoupled from the GUI, so it is tested without a display:
+
+```bash
+python -m unittest discover -s tests -t . -v
+```
+
+16 tests cover `Location.distance_to`, `DistanceMatrix`'s self/missing/symmetric
+distance lookups, `calculate_total_distance`, that Nearest Neighbour produces a
+valid tour and breaks ties deterministically regardless of Python's hash seed,
+that it raises instead of crashing on an unreachable node, that 2-Opt never
+worsens the route, reaches a true local optimum, and its O(1) delta scoring
+matches an independent full recalculation, and that Brute Force matches a
+manually enumerated optimum and is never beaten by the heuristics it is the
+yardstick for.
+
 ## Repository contents
 
 ```
@@ -87,6 +104,7 @@ delivery-route-optimizer/
 │   ├── UML diagram                   # Class diagram for the routing engine
 │   └── pseudocode                    # Pseudocode for all three algorithms
 ├── tests/
+│   ├── __init__.py
 │   └── test_route_planner.py         # unittest coverage for the routing engine
 ├── .github/
 │   └── workflows/
