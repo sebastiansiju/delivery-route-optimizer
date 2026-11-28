@@ -367,7 +367,21 @@ class UltimateDeliveryApp:
         self.txt_output.insert(tk.END, f"Absolute Minimum Distance: {bf_dist:.2f} km\n")
 
 
-if __name__ == "__main__":
+def main() -> None:
+    """Launch the Delivery Route Optimizer GUI.
+
+    Exits with a clear message if Tkinter isn't installed, rather than
+    letting tk.Tk() fail with an unrelated AttributeError on None.
+    """
+    if tk is None:
+        raise SystemExit(
+            "Tkinter is required to run the GUI but is not installed.\n"
+            "On Debian/Ubuntu: sudo apt install python3-tk"
+        )
     root = tk.Tk()
     app = UltimateDeliveryApp(root)
     root.mainloop()
+
+
+if __name__ == "__main__":
+    main()

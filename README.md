@@ -86,14 +86,15 @@ The engine is decoupled from the GUI, so it is tested without a display:
 python -m unittest discover -s tests -t . -v
 ```
 
-16 tests cover `Location.distance_to`, `DistanceMatrix`'s self/missing/symmetric
+17 tests cover `Location.distance_to`, `DistanceMatrix`'s self/missing/symmetric
 distance lookups, `calculate_total_distance`, that Nearest Neighbour produces a
 valid tour and breaks ties deterministically regardless of Python's hash seed,
 that it raises instead of crashing on an unreachable node, that 2-Opt never
 worsens the route, reaches a true local optimum, and its O(1) delta scoring
-matches an independent full recalculation, and that Brute Force matches a
+matches an independent full recalculation, that Brute Force matches a
 manually enumerated optimum and is never beaten by the heuristics it is the
-yardstick for.
+yardstick for, and that `main()` exits with a clear message instead of an
+obscure `AttributeError` when Tkinter isn't installed.
 
 ## Repository contents
 

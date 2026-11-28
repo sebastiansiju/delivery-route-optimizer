@@ -238,5 +238,20 @@ class RoutePlannerTests(unittest.TestCase):
             self.assertLessEqual(bf_dist, nn_dist + 1e-9)
 
 
+@unittest.skipIf(engine is None, f"module could not be imported: {globals().get('_import_error')}")
+class MainWithoutTkinterTests(unittest.TestCase):
+    def test_main_exits_clearly_when_tkinter_is_missing(self):
+        # Without the guard, main() would fail deep inside UltimateDeliveryApp
+        # with an unrelated AttributeError ('NoneType' has no attribute 'Tk')
+        # instead of saying what is actually wrong.
+        original_tk = engine.tk
+        engine.tk = None
+        try:
+            with self.assertRaises(SystemExit):
+                engine.main()
+        finally:
+            engine.tk = original_tk
+
+
 if __name__ == "__main__":
     unittest.main()
